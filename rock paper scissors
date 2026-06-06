@@ -1,0 +1,29 @@
+import random
+score_player = 0
+score_comp = 0
+
+while True:
+    print("Добро пожаловать в игру Камень ножницы бумага.")
+
+    vibor = input("Выбери: камень,ножницы или бумага: ")
+    print(f"Ты выбрал: {vibor}")
+
+    variant = ["камень", "ножницы", "бумага"]
+    vibor_comp = random.choice(variant)
+    print(f"Компьютер выбрал: {vibor_comp}")
+
+    if vibor == vibor_comp:
+        print("Ничья")
+    elif vibor == "камень" and vibor_comp == "ножницы" or vibor == "ножницы" and vibor_comp == "бумага" or vibor == "бумага" and vibor_comp == "камень":
+        score_player += 1
+        print("Ты победил")
+    else:
+        score_comp += 1
+        print("Комп победил!")
+
+    otvet = input("Сыграть еще раз? да/нет: ")
+    if otvet == "нет":
+        print(f"Счет игры: ты {score_player} / комп {score_comp}")
+        print("Пока")
+        break
+ 
